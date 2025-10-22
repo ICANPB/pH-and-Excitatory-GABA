@@ -1,0 +1,60 @@
+cko'=(gamma*(gk(v,cko)+gkv(v,cko)*(n(v)^4))*(v-ek(cko))-2*ipump(cnai,cko)+ikcc(v,cko,cnai,chi,chcoi,cbi))*b/tao
+cnai'=(-gamma*(gna(v,cnai)+gnav(v,cnai)*(m(v)^3)*h(v))*(v-ena(cnai))-3*ipump(cnai,cko)+inh(cnai,chi)-inhco(v,cnai,chcoi))/tao
+#ccli'=(gamma*gcl(v,ccli)*(v-ecl(ccli))-ikcc(cko,ccli))/tao
+v'=-(gk(v,cko)+gkv(v,cko)*(n(v)^4))*(v-ek(cko))-(gna(v,cnai)+gnav(v,cnai)*(m(v)^3)*h(v))*(v-ena(cnai))-ghco(v,chcoi)*(v-ehco(chcoi))/2-gcl(v,cko,cnai,chi,chcoi,cbi)*(v-ecl(v,cko,cnai,chi,chcoi,cbi))-gf*(v-vf)+(inh(cnai,chi)/2-ipump(cnai,cko)-inho+0.5*inhco(v,cnai,chcoi))/gamma
+chi'=-krc*chcoi*chi+kfc*ccoi-krb*cbi*chi+kfb*(60-cbi)-(inh(cnai,chi)+2*inho)/tao
+chcoi'=-krc*chcoi*chi+kfc*ccoi+(gamma*ghco(v,chcoi)*(v-ehco(chcoi))-3*inhco(v,cnai,chcoi))/tao
+cbi'=-krb*cbi*chi+kfb*(60-cbi)
+
+gk(v,cko)=F*(100/vt)*(pk+pkg*glu)*(((ckt-cko/b)-cko*exp(-v/vt))/(1-exp(-v/vt)))*(v/(v-ek(cko)))
+gna(v,cnai)=F*(100/vt)*(pna+pnag*glu)*((cnai-(cnat-b*cnai)*exp(-v/vt))/(1-exp(-v/vt)))*(v/(v-ena(cnai)))
+gcl(v,cko,cnai,chi,chcoi,cbi)=F*(100/vt)*(pcl*(1+25*gaba))*((ccli(v,cko,cnai,chi,chcoi,cbi)-(cclt-b*ccli(v,cko,cnai,chi,chcoi,cbi))*exp(v/vt))/(1-exp(v/vt)))*(v/(v-ecl(v,cko,cnai,chi,chcoi,cbi)))
+ghco(v,chcoi)=F*(100/vt)*(pcl*(0.2*25*gaba))*((chcoi-chcoo*exp(v/vt))/(1-exp(v/vt)))*(v/(v-ehco(chcoi)))
+
+gkv(v,cko)=gkk*(((ckt-cko/b)-cko*exp(-v/26.64))/(ckt-ckoo/b-ckoo*exp(-v/26.64)))*((v-eko)/(v-ek(cko)))
+gnav(v,cnai)=gnn*((cnai-(cnat-b*cnai)*exp(-v/26.64))/(cnaio-(cnat-b*cnaio)*exp(-v/26.64)))*((v-enao)/(v-ena(cnai)))
+
+ena(cnai)=26.64*ln((cnat-b*cnai)/cnai)
+ek(cko)=26.64*ln(cko/(ckt-cko/b))
+ecl(v,cko,cnai,chi,chcoi,cbi)=26.64*ln(ccli(v,cko,cnai,chi,chcoi,cbi)/(cclt-b*ccli(v,cko,cnai,chi,chcoi,cbi)))
+ehco(chcoi)=26.64*ln(chcoi/chcoo)
+
+ccli(v,cko,cnai,chi,chcoi,cbi)=-(gamma/1000)*v+cnai-cko/b+ckt/2+(cclt-cnat)/(2*b)+(ca-chcoi-cbi+chi)/2
+
+ikcc(v,cko,cnai,chi,chcoi,cbi)=ukcc2*ln(((ckt-cko/b)*ccli(v,cko,cnai,chi,chcoi,cbi))/(cko*(cclt-b*ccli(v,cko,cnai,chi,chcoi,cbi))))*heav(ln(((ckt-cko/b)*ccli(v,cko,cnai,chi,chcoi,cbi))/(cko*(cclt-b*ccli(v,cko,cnai,chi,chcoi,cbi)))))
+inh(cnai,chi)=unh*ln((chi*(cnat-b*cnai))/(cnai*cho))*heav(ln((chi*(cnat-b*cnai))/(cnai*cho)))
+inhco(v,cnai,chcoi)=unho*((3*ehco(chcoi)-ena(cnai)-2*v)/26.64)*heav(((3*ehco(chcoi)-ena(cnai)-2*v)/26.64))
+
+ipump(cnai,cko)=(unak/(1+exp((25-cnai)/3)))*(1/(1+exp(6-cko)))
+
+m(v)=(0.32*(v+54)/(1-exp(-(v+54)/4)))/(0.32*(v+54)/(1-exp(-(v+54)/4))+0.28*(v+27)/(exp((v+27)/5)-1))
+h(v)=(0.128*exp(-(v+50)/18))/(0.128*exp(-(v+50)/18)+4/(1+exp(-(v+27)/5)))
+n(v)=(0.032*(v+52)/(1-exp(-(v+52)/5)))/(0.032*(v+52)/(1-exp(-(v+52)/5))+0.5*exp(-(v+57)/40))
+
+par gnn=30,gkk=20,tao=1000,gamma=0.035,ckt=96.571428571428569,cnat=275,cclt=181,ca=-55.000063095734447,vt=26.64,b=7,F=96485,gaba=0, ukcc2=0.3
+par cho=0.00003981071705534969,chcoo=24,krb=1,krc=1,kfb=0.0001261914688960386,kfc=0.0007010637160891032,ccoi=1.35
+par ckoo=3.90069709869953,cnaio=20.295723793111971,enao=50.067534613184023,eko=-85.336995510230253,vo=-68.748447392051403
+par pk=0.00000004,pna=0.000000002,pcl=0.00000001,unak=4.388640032792508,vf=-68.748447392051403,gf=0,pkg=0.00000000282431428,pnag=0.0000000024530374,glu=0
+init cko=3.90069709869953,cnai=20.295723793111971, v=-68.748447392051403,chi=0.000063095734448,chcoi=15,cbi=40
+#par unh=0.01,rrr=0.905562382466585
+#par unh=0.005,unho=0.006687781322564,inho=0.011699644892766
+#par unh=0.003,unho=0.004012668793538,inho=0.007019786935659
+#par unh=0.001,unho=0.001337556264513,inho=0.002339928978553
+#par unh=0.0015,unho=0.002006334396769,inho=0.00350989346783
+#par unh=0.0017,unho=0.002273845649672,inho=0.00397787926354
+#par unh=0.0008,unho=0.00107004501161,inho=0.001871943182843
+#par unh=0.0006,unho=0.0008025337587076,inho=0.001403957387132
+#par unh=0.0004,unho=0.00053502250580508,inho=0.000935971591421266
+#par unh=0.0002,unho=0.0002675112529025404,inho=0.000467985795710633
+#par unh=0.0001,unho=0.0001337556264512702,inho=0.0002339928978553165
+#par unh=0.00005,unho=0.0000668778132256351,inho=0.0001169964489276582
+#par unh=0.01,unho=0.013375562645127,inho=0.023399289785532
+#par unh=0.015,unho=0.020063343967691,inho=0.035098934678297
+#par unh=0.017,unho=0.022738456496716,inho=0.039778792635404
+par unh=0.016,unho=0.021400900232203,inho=0.037438863656851
+
+#par gnn=30,gkk=20,tao=1000,gamma=0.041457221329740,ckt=96.571428571428569,cnat=275,cclt=181,ca=100,vt=26.64,b=7,F=96485
+#par ckoo=2.542257668874436,cnaio=22.094746815217988,enao=54.667507625152666,eko=-83.703885895799260
+#par pk=0.00000002,pna=0.000000001055623824665849,pcl=0.000000004,unak=0.6,vf=-71.769658940617518,gf=0,pkg=0.00000000282431428,pnag=0.0000000024530374,glu=0
+#init cko=2.542257668874436,cnai=22.094746815217988,ccli=8.305971090299954
+#init v=-71.769658940617518
